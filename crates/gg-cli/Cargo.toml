@@ -1,0 +1,19 @@
+[package]
+name = "gg-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Unified gg-suite CLI combining winopt, idle-grid, smooth-bridge, and noca-bridge"
+
+[[bin]]
+name = "gg-suite"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+gg-idle-grid = { path = "../gg-idle-grid" }
+gg-noca-bridge = { path = "../gg-noca-bridge" }
+gg-smooth-bridge = { path = "../gg-smooth-bridge" }
+gg-winopt = { path = "../gg-winopt" }
+serde_json.workspace = true

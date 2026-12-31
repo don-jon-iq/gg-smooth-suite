@@ -1,0 +1,12 @@
+[package]
+name = "gg-smooth-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Smooth v0.7.1 TOML configuration generator and atomic live session feed bridge"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true

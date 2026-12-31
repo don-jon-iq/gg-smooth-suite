@@ -1,0 +1,9 @@
+[package]
+name = "gg-idle-grid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Idle-compute node state machine with thermal caps and instant preemption"
+
+[dependencies]
+serde.workspace = true

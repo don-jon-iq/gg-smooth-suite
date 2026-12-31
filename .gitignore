@@ -1,0 +1,6 @@
+/target
+*.bak
+*.bak-*
+.DS_Store
+smooth.exe
+SHA256SUMS.txt

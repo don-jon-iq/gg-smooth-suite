@@ -1,0 +1,11 @@
+[package]
+name = "gg-noca-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Safe, allowlisted argv builder for NVIDIA NOCA automation tasks"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true

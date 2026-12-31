@@ -1,0 +1,71 @@
+# Smooth v0.7.1 public configuration (GG Glass dark theme)
+# Keyboard overrides stay disabled by default to avoid conflicting with kiosk hooks.
+
+[general]
+language = "ar"
+name = "GG Smooth"
+replace_taskbar = true
+win_key = false
+alt_tab = false
+media_keys = true
+clips_key = false
+search_key = false
+updates = false
+welcomed = true
+
+[look]
+theme = "dark"
+glass = "live"
+tint = 0.72
+shadows = 65.0
+corners = 100.0
+border = "normal"
+accent = "#ff8a1f"
+font = "IBM Plex Sans Arabic"
+animations = "on"
+style = "springy"
+speed = "snappy"
+
+[bar]
+edge = "bottom"
+left = ["gpu", "cpu", "memory", "network"]
+order = ["pill", "apps"]
+right = ["ai", "status"]
+locked = true
+all_screens = false
+floating_panels = true
+hide = "covered"
+edge_glow = true
+line = true
+on_alert = true
+backing = "off"
+meters = "compact"
+gpu = "temperature"
+recycle_bin = false
+start_button = "hidden"
+
+[pill]
+at_rest = "words"
+words = "GG Smooth"
+changes = true
+music = true
+keys = true
+progress = true
+lyrics = false
+
+[quick]
+tiles = ["sound", "microphones", "network", "screenshot"]
+percent = true
+drives = false
+
+[ai]
+t3 = false
+claude = false
+codex = false
+ask_claude = false
+ask_codex = false
+orca = false
+sources = ["C:\\ProgramData\\GGSmoothSuite\\smooth-session.json"]
+count = "left"
+detail = "numbers"
+warn = true
