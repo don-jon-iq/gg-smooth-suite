@@ -1,0 +1,73 @@
+name: Release Windows x64
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v0.1.0)"
+        required: false
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run workspace tests
+        run: cargo test --workspace
+
+      - name: Build release binary
+        run: cargo build --release -p gg-cli
+
+      - name: Stage and publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } elseif ($env:INPUT_TAG) { $env:INPUT_TAG } else { "v0.1.0" }
+          $pkgName = "GG-Smooth-Suite-$tag-win-x64"
+          $outDir = Join-Path $PWD "dist"
+          $stage = Join-Path $outDir $pkgName
+          New-Item -ItemType Directory -Force -Path (Join-Path $stage "smooth") | Out-Null
+
+          Copy-Item "target/release/gg-suite.exe" $stage
+          Copy-Item "README.md" $stage
+          Copy-Item "LICENSE" $stage
+          Copy-Item "smooth/smooth-config.toml" (Join-Path $stage "smooth")
+          Copy-Item "smooth/install-smooth.bat" (Join-Path $stage "smooth")
+
+          $zipPath = Join-Path $outDir "$pkgName.zip"
+          Compress-Archive -Path $stage -DestinationPath $zipPath -Force
+
+          $exeCopy = Join-Path $outDir "gg-suite.exe"
+          Copy-Item "target/release/gg-suite.exe" $exeCopy -Force
+
+          $sums = @(
+            "$((Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLower())  $pkgName.zip",
+            "$((Get-FileHash $exeCopy -Algorithm SHA256).Hash.ToLower())  gg-suite.exe"
+          )
+          $sumsPath = Join-Path $outDir "SHA256SUMS.txt"
+          $sums | Set-Content -Path $sumsPath -Encoding ascii
+
+          $notes = @(
+            "GG Smooth Suite $tag (Windows x64) built natively via GitHub Actions.",
+            "",
+            "- $pkgName.zip: gg-suite.exe + Smooth v0.7.1 scripts & config + README/LICENSE",
+            "- gg-suite.exe: standalone CLI binary",
+            "- SHA256SUMS.txt: SHA-256 verification checksums"
+          ) -join "`n"
+          gh release create $tag $zipPath $exeCopy $sumsPath --title "GG Smooth Suite $tag" --notes $notes
